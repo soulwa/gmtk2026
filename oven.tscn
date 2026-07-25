@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://buunxhu5sx3a6"]
+
+[ext_resource type="Script" uid="uid://buu5yuxpq0blr" path="res://oven.gd" id="1_my181"]
+[ext_resource type="Texture2D" uid="uid://b67yjy6kom5ij" path="res://assets/objects.png" id="2_3n55h"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_k58pv"]
+size = Vector2(12, 10)
+
+[node name="Oven" type="Node2D" unique_id=1936590047]
+script = ExtResource("1_my181")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=945798844]
+position = Vector2(0, -5)
+texture = ExtResource("2_3n55h")
+region_enabled = true
+region_rect = Rect2(2, 6, 12, 10)
+
+[node name="Area2D" type="Area2D" parent="." unique_id=603463303]
+collision_layer = 8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=951888146]
+position = Vector2(0, -5)
+shape = SubResource("RectangleShape2D_k58pv")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=1530560978]
+offset_left = -13.0
+offset_top = -33.0
+offset_right = 11.0
+offset_bottom = -12.0
+text = "12"
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1

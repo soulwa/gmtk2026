@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://b5vi51qroecwn"]
+
+[ext_resource type="Script" uid="uid://c5ho3n5utsbeh" path="res://food_dispenser.gd" id="1_7r8dt"]
+[ext_resource type="Texture2D" uid="uid://b67yjy6kom5ij" path="res://assets/objects.png" id="2_54erl"]
+
+[node name="FoodDispenser" type="Node2D" unique_id=1051820107]
+script = ExtResource("1_7r8dt")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1798478779]
+position = Vector2(1, -5)
+texture = ExtResource("2_54erl")
+region_enabled = true
+region_rect = Rect2(0, 22, 16, 10)

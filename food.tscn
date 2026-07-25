@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://hqwkhek3ygwx"]
+
+[ext_resource type="Script" uid="uid://h5xdya0ohg3l" path="res://food.gd" id="1_pohk7"]
+[ext_resource type="Texture2D" uid="uid://ccswnkmjy7btx" path="res://assets/foods.png" id="2_q6vj8"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ky6cu"]
+size = Vector2(8, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_b46cx"]
+size = Vector2(8, 8)
+
+[node name="Food" type="CharacterBody2D" unique_id=1382333051]
+collision_layer = 4
+collision_mask = 2
+script = ExtResource("1_pohk7")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=591661284]
+texture = ExtResource("2_q6vj8")
+region_enabled = true
+region_rect = Rect2(0, 8, 8, 8)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1137891980]
+shape = SubResource("RectangleShape2D_ky6cu")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1538631499]
+collision_layer = 8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1265502940]
+shape = SubResource("RectangleShape2D_b46cx")
