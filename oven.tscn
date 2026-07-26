@@ -31,3 +31,6 @@ text = "12"
 scroll_active = false
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="Timer" type="Timer" parent="." unique_id=1557579560]
+one_shot = true

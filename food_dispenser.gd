@@ -1,7 +1,7 @@
 class_name FoodDispenser extends Node2D
 
-@export var min_seconds_for_food_spawn: int = 4
-@export var max_seconds_for_food_spawn: int = 7
+@export var min_seconds_for_food_spawn: int = 8
+@export var max_seconds_for_food_spawn: int = 14
 var time_to_next_food_spawn: int = 1
 var food_scene := preload("res://food.tscn")
 

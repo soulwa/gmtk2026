@@ -20,6 +20,11 @@ var speed_allowed_over_max: float = 0.0
 
 # sprite stuff
 var descending_threshold: float = 20.0
+const IDLE_ANIM := "idle"
+const WALK_ANIM := "walk"
+const JUMP_ANIM := "jump"
+const DESCENDING_ANIM := "descending"
+const HOLDING_ANIM_SUFFIX := "_holding"
 
 # food stuff
 var in_front_of_full_oven: bool = false
@@ -125,16 +130,24 @@ func _physics_process(delta: float) -> void:
 	
 	#region animation
 	$AnimatedSprite2D.flip_h = (facedir < 0)
+	$FoodHolder.position.x = abs($FoodHolder.position.x) * (-1.0 if facedir < 0 else 1.0)
 	
 	var grounded := on_ground()
+	var animation := ""
 	if not grounded:
 		if velocity.y < descending_threshold:
-			$AnimatedSprite2D.play("jump")
+			animation = JUMP_ANIM
 		else:
-			$AnimatedSprite2D.play("descending")
+			animation = DESCENDING_ANIM
 	elif grounded:
 		if velocity.x == 0:
-			$AnimatedSprite2D.play("idle")
+			animation = IDLE_ANIM
 		else:
-			$AnimatedSprite2D.play("walk")
+			animation = WALK_ANIM
+	
+	if $FoodHolder.get_child_count() > 0:
+		animation += HOLDING_ANIM_SUFFIX
+	
+	
+	$AnimatedSprite2D.play(animation)
 	#endregion

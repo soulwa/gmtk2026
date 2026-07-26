@@ -1,7 +1,7 @@
 class_name Food extends CharacterBody2D
 
-@export var min_speed: int = 120
-@export var max_speed: int = 150
+@export var min_speed: int = 80
+@export var max_speed: int = 200
 
 @export var min_cook_time: int = 10
 @export var max_cook_time: int = 14
