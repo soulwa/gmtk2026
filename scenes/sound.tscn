@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://lx40ldd5gstl"]
+
+[ext_resource type="Script" uid="uid://1775n81ratwl" path="res://scripts/sound.gd" id="1_4lc31"]
+[ext_resource type="AudioStream" uid="uid://b05cvvv7cgc8k" path="res://assets/54406__korgms2000b__metronome-click.wav" id="1_ii1ul"]
+[ext_resource type="AudioStream" uid="uid://drr5xaapv8kdc" path="res://assets/Jump1.wav" id="2_pp7qh"]
+[ext_resource type="AudioStream" uid="uid://f3b3cngrc0op" path="res://assets/footstep.wav" id="2_wp8wj"]
+[ext_resource type="AudioStream" uid="uid://dren7wnbybaxb" path="res://assets/Hit1.wav" id="3_1bigd"]
+[ext_resource type="AudioStream" uid="uid://cloqtaps50jdm" path="res://assets/Hit3.wav" id="4_wp8wj"]
+[ext_resource type="AudioStream" uid="uid://copjxphkrbwyn" path="res://assets/Pickup3.wav" id="5_bo0qc"]
+[ext_resource type="AudioStream" uid="uid://djehylvkefpnl" path="res://assets/PowerUp1.wav" id="6_pp7qh"]
+[ext_resource type="AudioStream" uid="uid://ykb6kpqgw3ue" path="res://assets/MX_GMTK2026_tgao_v01_-15LUF.wav" id="8_bo0qc"]
+
+[node name="Sound" type="Node" unique_id=1527229624]
+script = ExtResource("1_4lc31")
+
+[node name="Jump1" type="AudioStreamPlayer" parent="." unique_id=1873783061]
+stream = ExtResource("2_pp7qh")
+volume_db = -10.0
+
+[node name="Footstep" type="AudioStreamPlayer" parent="." unique_id=1644874142]
+stream = ExtResource("2_wp8wj")
+volume_db = -2.0
+
+[node name="54406Korgms2000bMetronomeClick" type="AudioStreamPlayer" parent="." unique_id=277697298]
+stream = ExtResource("1_ii1ul")
+
+[node name="Undercooked" type="AudioStreamPlayer" parent="." unique_id=792899496]
+stream = ExtResource("3_1bigd")
+
+[node name="Overcooked" type="AudioStreamPlayer" parent="." unique_id=450419134]
+stream = ExtResource("4_wp8wj")
+
+[node name="GetApple" type="AudioStreamPlayer" parent="." unique_id=1993493318]
+stream = ExtResource("5_bo0qc")
+
+[node name="Cooked" type="AudioStreamPlayer" parent="." unique_id=1559288221]
+stream = ExtResource("6_pp7qh")
+volume_db = -8.0
+
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=1644366750]
+stream = ExtResource("8_bo0qc")

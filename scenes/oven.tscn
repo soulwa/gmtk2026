@@ -1,10 +1,11 @@
 [gd_scene format=3 uid="uid://buunxhu5sx3a6"]
 
-[ext_resource type="Script" uid="uid://buu5yuxpq0blr" path="res://oven.gd" id="1_my181"]
+[ext_resource type="Script" uid="uid://buu5yuxpq0blr" path="res://scripts/oven.gd" id="1_my181"]
 [ext_resource type="Texture2D" uid="uid://b67yjy6kom5ij" path="res://assets/objects.png" id="2_3n55h"]
+[ext_resource type="FontFile" uid="uid://u0erll4t7kxi" path="res://assets/m6x11.ttf" id="3_pgb8s"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_k58pv"]
-size = Vector2(12, 10)
+size = Vector2(16, 10)
 
 [node name="Oven" type="Node2D" unique_id=1936590047]
 script = ExtResource("1_my181")
@@ -23,11 +24,13 @@ position = Vector2(0, -5)
 shape = SubResource("RectangleShape2D_k58pv")
 
 [node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=1530560978]
-offset_left = -13.0
-offset_top = -33.0
-offset_right = 11.0
+offset_left = -8.0
+offset_top = -25.0
+offset_right = 8.0
 offset_bottom = -12.0
-text = "12"
+theme_override_constants/shadow_offset_y = 2
+theme_override_fonts/normal_font = ExtResource("3_pgb8s")
+text = "99"
 scroll_active = false
 horizontal_alignment = 1
 vertical_alignment = 1

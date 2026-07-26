@@ -2,15 +2,18 @@ class_name Level extends Node2D
 
 var started: bool = false
 var elapsed: float = 0.0
-const seconds_for_level: int = 180
+@export var seconds_for_level: int = 10
 var seconds_remaining: int = 0
 
 var undercooked_score: int = 0
 var overcooked_score: int = 0
 var cooked_score: int = 0
-var target_score: int = 20
+@export var target_score: int = 20
+@export var hide_global_timer: bool = false
 
 var ended: bool = false
+
+var results_scene := preload("res://scenes/results.tscn")
 
 signal tick_second_interval
 
@@ -22,9 +25,7 @@ func _ready() -> void:
 			tick_second_interval.connect(obj._on_tick_second_interval)
 	
 	seconds_remaining = seconds_for_level
-	
-	$WinText.text = ""
-	
+		
 	$TargetScore.text = "target: " + str(target_score)
 	$JustRightScore.text = "just right: 0"
 	$UndercookedScore.text = "undercooked: 0"
@@ -34,12 +35,12 @@ func _ready() -> void:
 
 func game_end() -> void:
 	ended = true
-	if cooked_score >= target_score:
-		$WinText.text = "YOU WIN!"
-		$WinText.text += "\ntime taken: %ds" % [seconds_for_level - seconds_remaining]
-	else:
-		$WinText.text = "you lose..."
-		$WinText.text += "\ngood foods: %d" % [cooked_score]
+	var results: Results = results_scene.instantiate()
+	results.init_me(
+		target_score, cooked_score, undercooked_score, overcooked_score, seconds_for_level - seconds_remaining
+	)
+	get_tree().change_scene_to_node(results)
+
 
 func is_movement_input_just_pressed() -> bool:
 	return Input.is_action_just_pressed("left") \
@@ -52,6 +53,7 @@ func _physics_process(delta: float) -> void:
 	if not started and is_movement_input_just_pressed():
 		started = true
 		seconds_remaining = seconds_for_level
+		$PressAny.visible = false
 	if not started:
 		return
 	
@@ -60,10 +62,10 @@ func _physics_process(delta: float) -> void:
 	if elapsed > nearest_second:
 		seconds_remaining -= 1
 		$OverallTimer.text = str(seconds_remaining)
+		Sound.play_metronome()
 		tick_second_interval.emit()
 		
-		if seconds_remaining == 0 or cooked_score >= target_score:
-			get_tree().paused = true
+		if seconds_remaining == 0:
 			game_end()
 	
 	if ended:

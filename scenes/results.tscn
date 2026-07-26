@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://bjs7p5jscrpb4"]
+
+[ext_resource type="Script" uid="uid://cb672l2s0ww0c" path="res://scripts/results.gd" id="1_21kdr"]
+[ext_resource type="FontFile" uid="uid://u0erll4t7kxi" path="res://assets/m6x11.ttf" id="1_qh7lt"]
+
+[node name="Results" type="Node2D" unique_id=356268390]
+script = ExtResource("1_21kdr")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=2071839781]
+offset_right = 320.0
+offset_bottom = 240.0
+color = Color(0, 0, 0, 1)
+
+[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=1371032248]
+offset_left = 40.0
+offset_right = 280.0
+offset_bottom = 240.0
+theme_override_fonts/normal_font = ExtResource("1_qh7lt")
+text = "Text goes here."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BonusInfo" type="RichTextLabel" parent="." unique_id=1905918963]
+offset_left = 40.0
+offset_top = 184.0
+offset_right = 280.0
+offset_bottom = 224.0
+theme_override_fonts/normal_font = ExtResource("1_qh7lt")
+text = "Time: 131s"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Restart" type="RichTextLabel" parent="." unique_id=900717641]
+offset_left = 40.0
+offset_top = 208.0
+offset_right = 280.0
+offset_bottom = 248.0
+theme_override_fonts/normal_font = ExtResource("1_qh7lt")
+text = "Press X/E/Enter to restart"
+horizontal_alignment = 1
+vertical_alignment = 1

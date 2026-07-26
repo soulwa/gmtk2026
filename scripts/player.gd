@@ -7,6 +7,7 @@ var last_tick_down: int
 
 # move state stuff
 var facedir: int = 1
+var took_step_this_frame := false
 
 @export var ground_acceleration: float = 12.0
 @export var ground_deceleration: float = 10.0
@@ -29,8 +30,12 @@ const HOLDING_ANIM_SUFFIX := "_holding"
 # food stuff
 var in_front_of_full_oven: bool = false
 
+func _on_sprite_frame_changed() -> void:
+	if $AnimatedSprite2D.animation == "walk" or $AnimatedSprite2D.animation == "walk_holding":
+		took_step_this_frame = false
+
 func _ready() -> void:
-	pass
+	$AnimatedSprite2D.frame_changed.connect(_on_sprite_frame_changed)
 	
 func _process(delta: float) -> void:
 	pass
@@ -50,6 +55,7 @@ func on_ground() -> bool:
 	return test(0, 1)
 
 func collect_food(food: Food):
+	Sound.play_apple()
 	var food_position_to_place = Vector2.ZERO
 	if $FoodHolder.get_child_count() > 0:
 		var top_food_in_stack := $FoodHolder.get_children()[-1]
@@ -106,6 +112,7 @@ func _physics_process(delta: float) -> void:
 		velocity.x = move_toward(velocity.x, 0, ground_deceleration)
 	
 	if input_jump_pressed and on_ground():
+		Sound.play_jump()
 		velocity.y = -(jump_power + (max(0, abs(velocity.x) - max_x_speed)))
 	
 	# first frame of jump doesn't get gravity?
@@ -148,6 +155,10 @@ func _physics_process(delta: float) -> void:
 	if $FoodHolder.get_child_count() > 0:
 		animation += HOLDING_ANIM_SUFFIX
 	
-	
 	$AnimatedSprite2D.play(animation)
+	
+	if $AnimatedSprite2D.animation == "walk" or $AnimatedSprite2D.animation == "walk_holding":
+		if $AnimatedSprite2D.frame in [0] and not took_step_this_frame:
+			Sound.play_footstep()
+			took_step_this_frame = true
 	#endregion
