@@ -245,6 +245,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="UseOven" type="RichTextLabel" parent="." unique_id=1222241097]
+visible = false
 offset_left = -44.0
 offset_top = -150.0
 offset_right = 44.0
